@@ -36,8 +36,8 @@ export const photos = (root, list) =>
     )
     .join('');
 
-/** Flat brand red: no gradients. */
-const BACKDROP = '#b91c1c';
+/** Flat dark red: no gradients. */
+const BACKDROP = '#450a0a';
 
 export const profile = ({ root }) => `<!doctype html><html><head><meta charset="utf-8"><style>${base(root)}
   body { width: 800px; height: 800px; display: grid; place-items: center; background: ${BACKDROP}; }

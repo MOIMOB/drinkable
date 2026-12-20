@@ -38,7 +38,7 @@ export const splash = ({ root }) =>
 export const feature = ({ root }) =>
   page(
     root,
-    `body { position: relative; color: #fff; background: #b91c1c; }
+    `body { position: relative; color: #fff; background: #450a0a; }
     .photo { border-width: 4px; }
     #main { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 36px; }
     #main .i { width: 170px; flex: none; border-radius: 22%; box-shadow: 0 12px 30px rgb(0 0 0 / 0.35); }

@@ -11,8 +11,8 @@
     "subtitle_size": 52,
     "text_shadow": false,
     "shadow": true,
-    "bg_color1": "#b91c1c",
-    "bg_color2": "#b91c1c",
+    "bg_color1": "#450a0a",
+    "bg_color2": "#450a0a",
     "align": "left"
   },
   "devices": [
