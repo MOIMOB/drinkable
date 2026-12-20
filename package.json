@@ -38,6 +38,7 @@
     "uuid": "9.0.1"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^7.6.5",
     "@eslint/js": "^9.39.5",
     "@fontsource-variable/nunito": "^5.3.1",
@@ -102,9 +103,16 @@
     "e2e": "cypress run",
     "e2e:ui": "cypress open",
     "store:screenshots": "node scripts/store-kit.mjs screenshots",
-    "store:screenshots:ios": "node scripts/store-kit.mjs screenshots --ios"
+    "store:screenshots:ios": "node scripts/store-kit.mjs screenshots --ios",
+    "store:video": "node scripts/store-kit.mjs video",
+    "store:promo": "node scripts/store-kit.mjs promo",
+    "store:channel-art": "node scripts/store-kit.mjs channel-art",
+    "assets": "node scripts/store-kit.mjs assets"
   },
   "engines": {
     "node": ">=22"
+  },
+  "allowScripts": {
+    "sharp@0.32.6": true
   }
 }

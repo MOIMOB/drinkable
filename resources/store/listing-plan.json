@@ -7,12 +7,12 @@
     "subtitle_weight": 600,
     "title_color": "#ffffff",
     "title_size": 108,
-    "subtitle_color": "#f87171",
+    "subtitle_color": "#fecaca",
     "subtitle_size": 52,
     "text_shadow": false,
     "shadow": true,
-    "bg_color1": "#7f1d1d",
-    "bg_color2": "#1c1917",
+    "bg_color1": "#b91c1c",
+    "bg_color2": "#b91c1c",
     "align": "left"
   },
   "devices": [

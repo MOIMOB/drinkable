@@ -40,3 +40,5 @@ node_modules
 
 # Raw store screens (npm run store:screenshots), framed into fastlane/metadata and fastlane/screenshots
 /resources/store/raw/
+# Store videos (re-made from the app: npm run store:video / store:promo)
+/resources/store/video/
