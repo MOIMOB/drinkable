@@ -6,6 +6,7 @@ export class SettingEntity {
   exploreWidgetState?: number;
   lastSelectedIngredientListId?: number;
   preferCl?: boolean;
+  showSeasonalEffects?: boolean;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   constructor(data?: any) {
@@ -20,5 +21,6 @@ export class SettingEntity {
     this.exploreWidgetState = data?.exploreWidgetState;
     this.lastSelectedIngredientListId = data?.lastSelectedIngredientListId;
     this.preferCl = data?.preferCl;
+    this.showSeasonalEffects = data?.showSeasonalEffects;
   }
 }

@@ -47,4 +47,56 @@ describe('LocalStorageService', () => {
 
     expect(sut.getUserSubstitutions()).toStrictEqual(userSubstitutions);
   });
+
+  describe('Seasonal effects', () => {
+    const originalMatchMedia = window.matchMedia;
+
+    afterEach(() => {
+      window.matchMedia = originalMatchMedia;
+    });
+
+    function mockPrefersReducedMotion(reduce: boolean) {
+      window.matchMedia = ((query: string) => ({
+        matches: reduce && query === '(prefers-reduced-motion: reduce)',
+        media: query,
+      })) as unknown as typeof window.matchMedia;
+    }
+
+    test('No setting, motion allowed - defaults to enabled', () => {
+      mockPrefersReducedMotion(false);
+      expect(sut.getShowSeasonalEffects()).toBe(true);
+    });
+
+    test('No setting, reduced motion requested - defaults to disabled', () => {
+      mockPrefersReducedMotion(true);
+      expect(sut.getShowSeasonalEffects()).toBe(false);
+    });
+
+    test('No setting, matchMedia not supported - defaults to enabled', () => {
+      window.matchMedia = undefined;
+      expect(sut.getShowSeasonalEffects()).toBe(true);
+    });
+
+    test('User enabled - overrides reduced motion', async () => {
+      mockPrefersReducedMotion(true);
+      await sut.updateShowSeasonalEffects(true);
+      expect(sut.getShowSeasonalEffects()).toBe(true);
+    });
+
+    test('User disabled - overrides allowed motion', async () => {
+      mockPrefersReducedMotion(false);
+      await sut.updateShowSeasonalEffects(false);
+      expect(sut.getShowSeasonalEffects()).toBe(false);
+    });
+
+    test('User choice persists across initialize', async () => {
+      mockPrefersReducedMotion(false);
+      await sut.updateShowSeasonalEffects(false);
+
+      const reloaded = new LocalStorageService();
+      await reloaded.initialize();
+
+      expect(reloaded.getShowSeasonalEffects()).toBe(false);
+    });
+  });
 });
