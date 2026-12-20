@@ -1,0 +1,2 @@
+• New: Setting to turn off seasonal effects like the December snowflakes. Off by default when your device is set to reduce motion
+• Improved: Refreshed app icon and splash screen
