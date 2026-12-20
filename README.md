@@ -86,6 +86,33 @@ them (max 500 characters), commit, push, then create the release in GitHub. Edit
 `npm run version:sync`. CI (`npm run version:check`) fails if they drift; the release workflow fails if the tag
 doesn't match `package.json`.
 
+## Store assets (screenshots, videos, YouTube channel art, icon, feature graphic)
+
+Maintainers only: contributors don't need this to build, test or send changes. Made by **store-kit** (private repo
+`MOIMOB/store-kit`, cloned next to this one, or set `STORE_KIT`; `scripts/store-kit.mjs` runs it with this app's
+Playwright and sharp). What it captures and records is in [`store.config.mjs`](store.config.mjs), screenshot titles in
+[`resources/store/listing-plan.json`](resources/store/listing-plan.json). Made from the real app, offline: a demo bar
+([`resources/store/demo/demo.mjs`](resources/store/demo/demo.mjs): stocked bottles, favourites, a shopping list) is
+seeded into the browser's storage before the app boots, the clock is pinned and `Math.random` is seeded, so every take
+shows the same cocktails. With `npm start` running (needs ffmpeg on the PATH and `npx playwright install chromium`
+once):
+
+    npm run store:screenshots            # Play phone/7"/10" → fastlane/metadata/android, App Store iPhone/iPad → fastlane/screenshots
+    npm run store:screenshots:ios        # only the App Store set
+    npm run store:video                  # App Store app preview: 886 × 1920, ≤ 30 s → resources/store/video/app-preview-en-US.mp4
+    npm run store:video -- --play        # raw phone-size footage for the promo (+ scene timings .json)
+    npm run store:promo                  # Play/YouTube promo: 1920 × 1080, music → resources/store/video/play-promo-en-US.mp4/.jpg
+    npm run store:channel-art            # YouTube profile + banner → resources/store/youtube/
+
+Icon, adaptive-icon layers, splash and Play feature graphic come from the master art
+[`resources/icon.svg`](resources/icon.svg) and [`resources/store/assets.mjs`](resources/store/assets.mjs) (no dev
+server needed); commit what it writes:
+
+    npm run assets                       # resources/*.png, Play icon + feature graphic, Android/iOS native icons and splash
+
+Videos are not committed. The promo music is CC BY 4.0: credit `Music: Sascha Ende, ende.app (CC BY 4.0)` where the
+video is published.
+
 ## Contributing
 
 ### Add Ingredient
