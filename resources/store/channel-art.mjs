@@ -36,12 +36,14 @@ export const photos = (root, list) =>
     )
     .join('');
 
-/** Flat dark red: no gradients. */
-const BACKDROP = '#450a0a';
+/** Flat, the app's own dark base colour (base-100): no gradients, no red wash. */
+const BACKDROP = '#221e1c';
+/** The icon tile is darker than the backdrop: a faint outline keeps its edge. */
+const TILE = '0 0 0 3px rgb(255 255 255 / 0.08)';
 
 export const profile = ({ root }) => `<!doctype html><html><head><meta charset="utf-8"><style>${base(root)}
   body { width: 800px; height: 800px; display: grid; place-items: center; background: ${BACKDROP}; }
-  .i { width: 560px; border-radius: 22%; overflow: hidden; box-shadow: 0 24px 50px rgb(0 0 0 / 0.5); }
+  .i { width: 560px; border-radius: 22%; overflow: hidden; box-shadow: ${TILE}, 0 24px 50px rgb(0 0 0 / 0.5); }
   </style></head><body><img class="i" src="${iconData(root)}" alt=""></body></html>`;
 
 /** `guides`: store-kit's safe-area outlines with --safe, else ''. */
@@ -49,9 +51,10 @@ export const banner = ({ root, guides }) => `<!doctype html><html><head><meta ch
   body { width: 2560px; height: 1440px; position: relative; color: #fff; background: ${BACKDROP}; }
   #safe { position: absolute; left: 507px; top: 508px; width: 1546px; height: 423px;
     display: flex; align-items: center; justify-content: center; gap: 64px; }
-  #safe .i { width: 270px; flex: none; border-radius: 22%; box-shadow: 0 16px 40px rgb(0 0 0 / 0.35); }
+  #safe .i { width: 270px; flex: none; border-radius: 22%; box-shadow: ${TILE}, 0 16px 40px rgb(0 0 0 / 0.5); }
+  .photo { border-color: #161212; box-shadow: 0 18px 40px rgb(0 0 0 / 0.5); }
   h1 { white-space: nowrap; font-size: 150px; line-height: 1; font-weight: 900; letter-spacing: -0.02em; }
-  p { margin-top: 26px; font-size: 58px; font-weight: 700; color: #fecaca; }
+  p { margin-top: 26px; font-size: 58px; font-weight: 700; color: #f87171; }
   .guide { position: absolute; border: 4px dashed #ff2d55; pointer-events: none; }
   </style></head><body>
   ${photos(root, [
