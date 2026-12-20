@@ -86,6 +86,19 @@ them (max 500 characters), commit, push, then create the release in GitHub. Edit
 `npm run version:sync`. CI (`npm run version:check`) fails if they drift; the release workflow fails if the tag
 doesn't match `package.json`.
 
+## Store screenshots
+
+Maintainers only: contributors don't need this to build, test or send changes. Made by **store-kit** (private repo
+`MOIMOB/store-kit`, cloned next to this one, or set `STORE_KIT`; `scripts/store-kit.mjs` runs it with this app's
+Playwright and sharp). What it captures is in [`store.config.mjs`](store.config.mjs), titles in
+[`resources/store/listing-plan.json`](resources/store/listing-plan.json). Made from the real app, offline: a demo bar
+([`resources/store/demo/demo.mjs`](resources/store/demo/demo.mjs): stocked bottles, favourites, a shopping list) is
+seeded into the browser's storage before the app boots, the clock is pinned and `Math.random` is seeded, so every take
+shows the same cocktails. With `npm start` running (`npx playwright install chromium` once):
+
+    npm run store:screenshots            # Play phone/7"/10" → fastlane/metadata/android, App Store iPhone/iPad → fastlane/screenshots
+    npm run store:screenshots:ios        # only the App Store set
+
 ## Contributing
 
 ### Add Ingredient

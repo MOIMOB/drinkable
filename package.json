@@ -40,7 +40,9 @@
   "devDependencies": {
     "@capacitor/cli": "^7.6.5",
     "@eslint/js": "^9.39.5",
+    "@fontsource-variable/nunito": "^5.3.1",
     "@moimob/prettier-config": "^1.0.0",
+    "@playwright/test": "^1.66.1",
     "@types/jest": "29.5.14",
     "@types/node": "^20.1.7",
     "@types/webpack": "5.28.5",
@@ -68,6 +70,7 @@
     "reflect-metadata": "0.2.2",
     "sass": "1.89.2",
     "sass-loader": "14.2.1",
+    "sharp": "^0.35.6",
     "style-loader": "3.3.4",
     "tailwindcss": "3.4.17",
     "ts-jest": "29.4.0",
@@ -97,7 +100,9 @@
     "version:check": "node scripts/version.mjs check",
     "lint": "eslint .",
     "e2e": "cypress run",
-    "e2e:ui": "cypress open"
+    "e2e:ui": "cypress open",
+    "store:screenshots": "node scripts/store-kit.mjs screenshots",
+    "store:screenshots:ios": "node scripts/store-kit.mjs screenshots --ios"
   },
   "engines": {
     "node": ">=22"

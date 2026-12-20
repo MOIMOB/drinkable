@@ -1,0 +1,96 @@
+{
+  "input_dir": "raw/{locale}/phone",
+  "output_dir": "../../fastlane/metadata/android/{locale}/images",
+  "defaults": {
+    "font": "../../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2",
+    "title_weight": 900,
+    "subtitle_weight": 600,
+    "title_color": "#ffffff",
+    "title_size": 108,
+    "subtitle_color": "#f87171",
+    "subtitle_size": 52,
+    "text_shadow": false,
+    "shadow": true,
+    "bg_color1": "#7f1d1d",
+    "bg_color2": "#1c1917",
+    "align": "left"
+  },
+  "devices": [
+    {
+      "name": "Phone",
+      "fastlane_dir": "phoneScreenshots",
+      "input_dir": "raw/{locale}/phone",
+      "frame": "Pixel 8",
+      "canvas_w": 1080,
+      "canvas_h": 1920,
+      "phone_size": 120,
+      "phone_offset_y": -200
+    },
+    {
+      "name": "7 Inch Tablet",
+      "fastlane_dir": "sevenInchScreenshots",
+      "input_dir": "raw/{locale}/tablet7",
+      "frame": "7 Inch Tablet",
+      "canvas_w": 1200,
+      "canvas_h": 1920,
+      "phone_size": 121,
+      "phone_offset_y": -205
+    },
+    {
+      "name": "10 Inch Tablet",
+      "fastlane_dir": "tenInchScreenshots",
+      "input_dir": "raw/{locale}/tablet10",
+      "frame": "10 Inch Tablet",
+      "canvas_w": 1600,
+      "canvas_h": 2560,
+      "phone_size": 121,
+      "phone_offset_y": -276
+    }
+  ],
+  "screenshots": [
+    {
+      "filename": "1_home.png"
+    },
+    {
+      "filename": "2_from-ingredients.png"
+    },
+    {
+      "filename": "3_cocktail.png"
+    },
+    {
+      "filename": "4_ingredients.png"
+    },
+    {
+      "filename": "5_shopping-list.png"
+    }
+  ],
+  "locales": {
+    "en-US": [
+      {
+        "filename": "1_home.png",
+        "title": "Your home bar",
+        "subtitle": "Explore cocktails at home"
+      },
+      {
+        "filename": "2_from-ingredients.png",
+        "title": "Mix it up",
+        "subtitle": "Drinks from what you own"
+      },
+      {
+        "filename": "3_cocktail.png",
+        "title": "Every recipe",
+        "subtitle": "Amounts and instructions"
+      },
+      {
+        "filename": "4_ingredients.png",
+        "title": "Your bottles",
+        "subtitle": "Add bottles in seconds"
+      },
+      {
+        "filename": "5_shopping-list.png",
+        "title": "Shop smarter",
+        "subtitle": "Plan your next party"
+      }
+    ]
+  }
+}

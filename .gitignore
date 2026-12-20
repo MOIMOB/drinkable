@@ -37,3 +37,6 @@ node_modules
 /coverage
 
 /fastlane/report.xml
+
+# Raw store screens (npm run store:screenshots), framed into fastlane/metadata and fastlane/screenshots
+/resources/store/raw/
