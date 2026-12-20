@@ -43,7 +43,7 @@ export const feature = ({ root }) =>
     #main { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 36px; }
     #main .i { width: 170px; flex: none; border-radius: 22%; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.08), 0 12px 30px rgb(0 0 0 / 0.5); }
     h1 { white-space: nowrap; font-size: 92px; line-height: 1; font-weight: 900; letter-spacing: -0.02em; }
-    p { margin-top: 14px; font-size: 34px; font-weight: 700; color: #f87171; }`,
+    p { margin-top: 14px; max-width: 520px; font-size: 32px; line-height: 1.2; font-weight: 700; color: #f87171; text-wrap: balance; }`,
     `${photos(root, [
       [-30, -20, 150, 'negroni'],
       [60, 360, 120, 'mojito'],

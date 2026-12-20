@@ -17,7 +17,13 @@ export const iconData = (root) =>
 export const photoData = (root, name) =>
   `data:image/jpeg;base64,${readFileSync(join(root, 'static', 'images', `${name}.jpg`)).toString('base64')}`;
 
-export const TAGLINE = 'Cocktails from your home bar';
+/** The Play short description (fastlane metadata), without its full stop, so the art says what the listing says. */
+export const TAGLINE = readFileSync(
+  new URL('../../fastlane/metadata/android/en-US/short_description.txt', import.meta.url),
+  'utf8',
+)
+  .trim()
+  .replace(/\.$/, '');
 
 export const base = (root) => `
   @font-face { font-family: 'Nunito'; font-weight: 200 1000; src: url('${fontData(root)}') format('woff2'); }
@@ -54,7 +60,7 @@ export const banner = ({ root, guides }) => `<!doctype html><html><head><meta ch
   #safe .i { width: 270px; flex: none; border-radius: 22%; box-shadow: ${TILE}, 0 16px 40px rgb(0 0 0 / 0.5); }
   .photo { border-color: #161212; box-shadow: 0 18px 40px rgb(0 0 0 / 0.5); }
   h1 { white-space: nowrap; font-size: 150px; line-height: 1; font-weight: 900; letter-spacing: -0.02em; }
-  p { margin-top: 26px; font-size: 58px; font-weight: 700; color: #f87171; }
+  p { margin-top: 26px; max-width: 980px; font-size: 58px; line-height: 1.2; font-weight: 700; color: #f87171; text-wrap: balance; }
   .guide { position: absolute; border: 4px dashed #ff2d55; pointer-events: none; }
   </style></head><body>
   ${photos(root, [
