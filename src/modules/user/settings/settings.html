@@ -46,6 +46,18 @@
     </div>
 
     <div class="form-control w-full pt-4">
+      <label class="label cursor-pointer">
+        <span class="label-text" t="seasonal-effects"></span>
+        <input
+          type="checkbox"
+          class="toggle toggle-primary"
+          checked.bind="showSeasonalEffects"
+          data-cy="toggle-seasonal-effects"
+        />
+      </label>
+    </div>
+
+    <div class="form-control w-full pt-4">
       <label class="label">
         <span class="label-text" t="language"></span>
       </label>

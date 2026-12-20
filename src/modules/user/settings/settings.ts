@@ -16,6 +16,7 @@ export class Settings {
   @observable public selectedMessuarementSystem: MessuarementSystem;
   @observable public preferCl: boolean;
   @observable public selectedDrinkTypeFilter: DrinkTypeFilter;
+  @observable public showSeasonalEffects: boolean;
 
   public themes = [
     { value: null, name: 'Dark' },
@@ -81,6 +82,7 @@ export class Settings {
     this._settings = this._localStorageService.getSettings();
     this.selectedLanguage = this._settings.language;
     this.selectedDrinkTypeFilter = this._settings.drinkTypeFilter;
+    this.showSeasonalEffects = this._localStorageService.getShowSeasonalEffects();
     this.setTranslationStatus(this.selectedLanguage);
   }
 
@@ -114,6 +116,14 @@ export class Settings {
     this._settings.drinkTypeFilter = newValue;
     await this._localStorageService.updateSettings(this._settings);
     this._cocktailService.updateDrinkTypeFilter(newValue);
+  }
+
+  async showSeasonalEffectsChanged(newValue: boolean, oldValue: boolean) {
+    if (oldValue === undefined) {
+      return;
+    }
+
+    await this._localStorageService.updateShowSeasonalEffects(newValue);
   }
 
   async selectedLanguageChanged(newValue: string) {

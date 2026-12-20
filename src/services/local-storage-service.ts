@@ -252,6 +252,15 @@ export class LocalStorageService {
     await this.updateSettings(this._settings);
   }
 
+  public getShowSeasonalEffects() {
+    return this._settings.showSeasonalEffects ?? !prefersReducedMotion();
+  }
+
+  public async updateShowSeasonalEffects(showSeasonalEffects: boolean) {
+    this._settings.showSeasonalEffects = showSeasonalEffects;
+    await this.updateSettings(this._settings);
+  }
+
   public async keyExists(key: string): Promise<boolean> {
     const { keys } = await Preferences.keys();
     if (keys.length > 0 && keys.includes(key)) {
@@ -338,4 +347,8 @@ export enum StorageKey {
   Tags = 'tags',
   ShoppingLists = 'shopping-lists',
   IngredientLists = 'ingredient-lists',
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }

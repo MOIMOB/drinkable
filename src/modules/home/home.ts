@@ -3,6 +3,7 @@ import { LocalStorageService } from 'services/local-storage-service';
 import { WidgetOrder } from 'domain/entities/widget-order';
 import { Widget } from 'domain/enums/widget';
 import Snowflakes from 'magic-snowflakes';
+import { shouldShowSnowflakes } from './should-show-snowflakes';
 
 @inject(LocalStorageService)
 export class Home {
@@ -35,7 +36,7 @@ export class Home {
   }
 
   private setupSnowflakes() {
-    if (new Date().getMonth() === 11) {
+    if (shouldShowSnowflakes(new Date(), this._localStorageService.getShowSeasonalEffects())) {
       this.snowflakes = new Snowflakes({
         count: 10,
         speed: 0.3,
